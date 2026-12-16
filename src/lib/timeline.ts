@@ -365,6 +365,8 @@ const scene4: ShotDef[] = [
         jumpAt: 14,
         icon: '!',
         iconAt: 6,
+        iconX: 0.35,
+        iconY: 2.35,
       },
       {
         id: 'ali',
@@ -388,6 +390,8 @@ const scene4: ShotDef[] = [
         jumpAt: 30,
         icon: '!',
         iconAt: 8,
+        iconX: -0.45,
+        iconY: 2.3,
       },
       {
         id: 'kid5',
@@ -416,12 +420,12 @@ const scene4: ShotDef[] = [
       fov: 36,
     },
     tracks: [
-      {id: 'carrier', look: villager('carrier', 1), from: [0, 0.3], face: 'camera', expr: 'smile', armsUp: true},
+      {id: 'carrier', look: villager('carrier', 1), from: [0, -0.5], face: 'camera', expr: 'smile', armsUp: true},
       {
         id: 'ali',
         look: ALI,
-        from: [0, 0.3],
-        baseY: 2.0,
+        from: [0, 0.45],
+        baseY: 1.72,
         face: 'camera',
         expr: 'smile',
         headYaw: -0.42,
