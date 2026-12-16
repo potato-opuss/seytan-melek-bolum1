@@ -127,8 +127,8 @@ export function drawFace(
     ctx.lineWidth = S * 0.045;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(inner, by + tilt);
-    ctx.lineTo(outer, by - tilt * 0.5);
+    ctx.moveTo(inner, by - tilt);
+    ctx.lineTo(outer, by + tilt * 0.5);
     ctx.stroke();
   }
 

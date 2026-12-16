@@ -216,16 +216,16 @@ export const Character: React.FC<{state: ActorState; frame: number; index?: numb
           ) : null}
           {look.hood ? (
             <>
-              <mesh position={[0, 0.56, -0.07]} material={pantsMat} castShadow>
+              <mesh position={[0, 0.56, -0.07]} material={shirtMat} castShadow>
                 <boxGeometry args={[0.68, 0.28, 0.68]} />
               </mesh>
-              <mesh position={[0, 0.38, -0.31]} material={pantsMat}>
+              <mesh position={[0, 0.38, -0.31]} material={shirtMat}>
                 <boxGeometry args={[0.68, 0.5, 0.18]} />
               </mesh>
-              <mesh position={[-0.3, 0.24, 0.02]} material={pantsMat}>
+              <mesh position={[-0.3, 0.24, 0.02]} material={shirtMat}>
                 <boxGeometry args={[0.1, 0.62, 0.64]} />
               </mesh>
-              <mesh position={[0.3, 0.24, 0.02]} material={pantsMat}>
+              <mesh position={[0.3, 0.24, 0.02]} material={shirtMat}>
                 <boxGeometry args={[0.1, 0.62, 0.64]} />
               </mesh>
             </>

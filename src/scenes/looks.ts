@@ -14,7 +14,7 @@ export const ALI: CharacterLook = {
 export const DEMIR: CharacterLook = {
   id: 'demir',
   shirt: '#2b3340',
-  pants: '#252e3a',
+  pants: '#2a3442',
   skin: '#e6c19c',
   hair: '#1f1a17',
   shoes: '#1c222c',
