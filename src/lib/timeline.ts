@@ -93,9 +93,9 @@ const scene1: ShotDef[] = [
     env: 'sunset',
     size: 'close',
     camera: {
-      from: [0.55, 1.54, 3.7],
-      to: [0.3, 1.5, 3.1],
-      lookAt: {actor: 'ali', dy: 1.4},
+      from: [0.55, 1.6, 4.05],
+      to: [0.3, 1.56, 3.45],
+      lookAt: {actor: 'ali', dy: 1.47},
       fov: 35,
     },
     tracks: [{id: 'ali', look: ALI, from: [0, 0.6], face: 'camera', expr: 'smile', rim: RIM_SUNSET}],
@@ -134,9 +134,9 @@ const scene1: ShotDef[] = [
     env: 'sunset',
     size: 'close',
     camera: {
-      from: [-0.55, 1.54, 3.75],
-      to: [-0.2, 1.5, 3.1],
-      lookAt: {actor: 'demir', dy: 1.4},
+      from: [-0.55, 1.6, 4.1],
+      to: [-0.2, 1.56, 3.5],
+      lookAt: {actor: 'demir', dy: 1.47},
       fov: 35,
     },
     tracks: [{id: 'demir', look: DEMIR, from: [0, 0.6], face: 'camera', expr: 'serious', rim: RIM_SUNSET}],
@@ -197,9 +197,9 @@ const scene2: ShotDef[] = [
     env: 'day',
     size: 'close',
     camera: {
-      from: [0.15, 1.54, 3.6],
-      to: [-0.15, 1.5, 3.1],
-      lookAt: {actor: 'demir', dy: 1.4},
+      from: [0.15, 1.6, 4.0],
+      to: [-0.15, 1.56, 3.5],
+      lookAt: {actor: 'demir', dy: 1.47},
       fov: 35,
     },
     tracks: [
@@ -466,9 +466,9 @@ const scene5: ShotDef[] = [
     env: 'day',
     size: 'close',
     camera: {
-      from: [2.8, 1.54, 0.6],
-      to: [2.95, 1.5, 0.25],
-      lookAt: {actor: 'demir', dy: 1.4},
+      from: [2.8, 1.6, 1.0],
+      to: [2.95, 1.56, 0.65],
+      lookAt: {actor: 'demir', dy: 1.47},
       fov: 35,
     },
     tracks: [
@@ -492,9 +492,9 @@ const scene5: ShotDef[] = [
     env: 'day',
     size: 'close',
     camera: {
-      from: [0.62, 1.54, 3.62],
-      to: [0.35, 1.5, 3.18],
-      lookAt: {actor: 'ali', dy: 1.4},
+      from: [0.62, 1.6, 3.95],
+      to: [0.35, 1.56, 3.45],
+      lookAt: {actor: 'ali', dy: 1.47},
       fov: 35,
     },
     tracks: [
@@ -707,9 +707,9 @@ const scene8: ShotDef[] = [
     env: 'night',
     size: 'close',
     camera: {
-      from: [2.35, 1.54, 5.9],
-      to: [2.08, 1.5, 5.4],
-      lookAt: {actor: 'ali', dy: 1.4},
+      from: [2.35, 1.6, 6.25],
+      to: [2.08, 1.56, 5.7],
+      lookAt: {actor: 'ali', dy: 1.47},
       fov: 35,
     },
     tracks: [{id: 'ali', look: ALI, from: [2.0, 3.0], face: 'camera', expr: 'scared', rim: RIM_NIGHT}],

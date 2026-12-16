@@ -136,7 +136,7 @@ export function drawFace(
   const my = S * 0.71;
   const mw = S * 0.2;
   const open = Math.min(1, p.mouth + talk * 0.85);
-  if (open > 0.05) {
+  if (open > 0.2) {
     // açık ağız (konuşma / şaşkınlık)
     ctx.fillStyle = '#3a1414';
     ctx.beginPath();

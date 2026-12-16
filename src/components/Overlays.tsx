@@ -97,7 +97,7 @@ export const TitleOverlay: React.FC<{sf: number}> = ({sf}) => {
       <div
         style={{
           position: 'absolute',
-          top: 132,
+          top: 20,
           left: 0,
           right: 0,
           textAlign: 'center',
@@ -109,7 +109,7 @@ export const TitleOverlay: React.FC<{sf: number}> = ({sf}) => {
           style={{
             fontFamily: 'NotoSans',
             fontWeight: 900,
-            fontSize: 94,
+            fontSize: 68,
             lineHeight: 1.05,
             color: '#fff7d6',
             textShadow: `${stroke(8)}, 0 14px 24px rgba(0,0,0,0.6)`,
@@ -121,7 +121,7 @@ export const TitleOverlay: React.FC<{sf: number}> = ({sf}) => {
           style={{
             fontFamily: 'NotoSans',
             fontWeight: 900,
-            fontSize: 118,
+            fontSize: 88,
             lineHeight: 1.05,
             color: '#ffd83a',
             textShadow: `${stroke(9)}, 0 14px 24px rgba(0,0,0,0.6)`,
