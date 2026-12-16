@@ -1,6 +1,6 @@
 # TASK — seytan-melek-bolum1
 
-GOAL: "Şeytan mı Melek mi? — Bölüm 1" — Remotion + Three.js ile Roblox tarzı blok 3D köy hikayesi. 1080x1920, 30fps, 1290 kare (43 sn), 8 sahne / 23 plan, SES YOK (müzik TikTok'ta eklenecek).
+GOAL: "Şeytan mı Melek mi? — Bölüm 1" — Remotion + Three.js ile Roblox tarzı blok 3D köy hikayesi. 1080x1920, 30fps, 1320 kare (44 sn), 8 sahne / 23 plan, SES YOK (müzik TikTok'ta eklenecek).
 
 ## Durum
 - [x] Eski sesli v1 kodu silindi (public/audio, generate-audio.mjs, timing.json, scenes.json, eski sahneler/bileşenler)
@@ -9,7 +9,7 @@ GOAL: "Şeytan mı Melek mi? — Bölüm 1" — Remotion + Three.js ile Roblox t
 - [x] scripts/check.mts — altyazı başı = aktör girişi + 6 kare, max 6 kelime, kafa altyazı bölgesinin (y<0.60) üstünde, kadraj/plan boyutu/engel/çakışma kontrolü — GEÇTİ
 - [x] 3D: Character (Demir #2b3340, yürüme salınımı+toz, squash/stretch, çiçek, halter, pale/haloDim), Icon (spark/cloud/!/?/shh), Diorama (ev/ağaç/çit/fener/çeşme/kuyu + gök/tepeler/ay/güneş/yıldız), ShotFx (ışık sütunu, zemin küpleri, patlama, duman, çeşme fışkırması, çuval parıltısı, gölgeler), Stage (kamera rig, gece fill+rim ışıkları, engel gizleme)
 - [x] Overlays: altyazı (sarı+siyah kontur, 0.15 sn pop, keyword beyaz+büyük+sarsıntı, BOOM dev), başlık (Sahne 1 ilk 75 kare), beyaz flaş (Sahne 7), siyah kart (Sahne 8 son 30 kare)
-- [x] Root: Main (1290), Preview (90), Scene (sceneId prop, hesaplanan süre)
+- [x] Root: Main (1320), Preview (90), Scene (sceneId prop, hesaplanan süre)
 - [x] typecheck temiz + webpack bundle başarılı
 - [ ] Commit + push → Actions preview render (ilk 90 kare), kareleri indirip gözle doğrula
 - [ ] Tüm sahneleri tek tek scene render ile doğrula

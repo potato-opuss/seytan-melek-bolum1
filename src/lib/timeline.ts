@@ -18,7 +18,7 @@ import {propAABBs, type DioramaName} from '../world/dioramas.ts';
 export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
-export const TOTAL_FRAMES = 1290;
+export const TOTAL_FRAMES = 1320;
 export const PREVIEW_FRAMES = 90;
 
 export const RIM_DAY: RimSpec = {color: '#ffffff', intensity: 2.4};

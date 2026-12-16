@@ -1,7 +1,7 @@
 # Şeytan mı Melek mi? — Bölüm 1
 
 Roblox tarzı blok (kutu) karakterlerle 3D köy hikayesi. Remotion + TypeScript + Three.js (@remotion/three, @react-three/fiber).
-Dikey 1080x1920, 30 fps, **1290 kare (43 sn)**, 8 sahne / 23 plan, **ses yok** (videoya müzik ayrı eklenir).
+Dikey 1080x1920, 30 fps, **1320 kare (44 sn)**, 8 sahne / 23 plan, **ses yok** (videoya müzik ayrı eklenir).
 
 ## Yapı
 
@@ -20,7 +20,7 @@ Dikey 1080x1920, 30 fps, **1290 kare (43 sn)**, 8 sahne / 23 plan, **ses yok** (
 - `src/components/ShotFx.tsx` — kuyu ışık sütunu, zemin küpleri, patlama, duman, çeşme, çuval parıltısı, gölgeler
 - `src/components/Overlays.tsx` — altyazı (sarı blok + anahtar kelime vurgusu), başlık, flaş, kapanış kartı
 - `src/components/SceneView.tsx` — kare → sahne/plan çözümü, katmanların birleşimi
-- `src/Main.tsx`, `src/Root.tsx` — `Main` 1290 kare, `Preview` 90 kare, `Scene` (prop `sceneId`, süre otomatik)
+- `src/Main.tsx`, `src/Root.tsx` — `Main` 1320 kare, `Preview` 90 kare, `Scene` (prop `sceneId`, süre otomatik)
 - `scripts/check.mts` — `npm run check`: altyazı zamanlaması + kadraj + plan boyutu + engel + çakışma doğrulaması
 - `scripts/render-scene.mjs` — tek sahne render yardımcısı
 - `.github/workflows/render.yml` — Actions: preview / scene / full, GL fallback (swangle → swiftshader → angle) + siyah kare kontrolü, artifact + Release
