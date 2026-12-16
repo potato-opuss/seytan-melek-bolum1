@@ -62,7 +62,12 @@ const glyph = (k: '!' | '?' | 'shh') => {
 };
 
 /** Karakterin başının üstünde beliren blok ikon: ! ? spark cloud shh */
-export const Icon: React.FC<{kind: IconKind; age: number}> = ({kind, age}) => {
+export const Icon: React.FC<{kind: IconKind; age: number; x?: number; y?: number}> = ({
+  kind,
+  age,
+  x = 0,
+  y = 2.55,
+}) => {
   const spriteMat = useMemo(
     () =>
       new THREE.SpriteMaterial({
@@ -78,12 +83,12 @@ export const Icon: React.FC<{kind: IconKind; age: number}> = ({kind, age}) => {
   const u = clamp(age / 8, 0, 1);
   const pop = backOut(u);
   const bob = Math.sin(age * 0.16) * 0.05;
-  const baseY = 2.55 + bob;
+  const baseY = y + bob;
 
   if (kind === '!' || kind === '?' || kind === 'shh') {
     const s = (kind === 'shh' ? 0.86 : 1.0) * pop;
     return (
-      <group position={[0, baseY, 0]} scale={[s, s, s]}>
+      <group position={[x, baseY, 0]} scale={[s, s, s]}>
         <sprite material={spriteMat} scale={[1, 1, 1]} renderOrder={10} />
       </group>
     );
@@ -92,7 +97,7 @@ export const Icon: React.FC<{kind: IconKind; age: number}> = ({kind, age}) => {
   if (kind === 'spark') {
     const cols = ['#fff3a8', '#ffd23a', '#ffffff', '#ffe680', '#ffd23a'];
     return (
-      <group position={[0, baseY - 0.25, 0]}>
+      <group position={[x, baseY - 0.25, 0]}>
         {cols.map((c, i) => {
           const a = age * 0.22 + (i / cols.length) * Math.PI * 2;
           const r = 0.62 * pop;
@@ -125,7 +130,7 @@ export const Icon: React.FC<{kind: IconKind; age: number}> = ({kind, age}) => {
     [0.02, 0.24, 0, 0.5, 0.26, 0.3],
   ];
   return (
-    <group position={[0, baseY - 0.15 + age * 0.002, 0]} scale={[pop, pop, pop]}>
+    <group position={[x, baseY - 0.15 + age * 0.002, 0]} scale={[pop, pop, pop]}>
       {parts.map((p, i) => (
         <mesh key={i} position={[p[0], p[1], p[2]]}>
           <boxGeometry args={[p[3], p[4], p[5]]} />

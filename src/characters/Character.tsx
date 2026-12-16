@@ -258,7 +258,9 @@ export const Character: React.FC<{state: ActorState; frame: number; index?: numb
       </group>
 
       {/* İKON */}
-      {state.icon ? <Icon kind={state.icon} age={state.iconAge} /> : null}
+      {state.icon ? (
+        <Icon kind={state.icon} age={state.iconAge} x={state.iconX} y={state.iconY} />
+      ) : null}
 
       {/* TOZ */}
       {dust.map((d, i) => (

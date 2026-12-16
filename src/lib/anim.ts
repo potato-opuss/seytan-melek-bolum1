@@ -42,6 +42,8 @@ export type Track = {
   flower?: string;
   icon?: IconKind;
   iconAt?: number;
+  iconX?: number;
+  iconY?: number;
   headYaw?: number;
   headYawAt?: number;
   headPitch?: number;
@@ -70,6 +72,8 @@ export type ActorState = {
   headPitch: number;
   icon: IconKind | null;
   iconAge: number;
+  iconX: number;
+  iconY: number;
   jumpAge: number;
   jumpHeight: number;
   pale: number;
@@ -207,6 +211,8 @@ export function computeActor(
 
   // ikon
   const icon = track.icon ?? null;
+  const iconX = track.iconX ?? 0;
+  const iconY = track.iconY ?? 2.55;
   const iconAt = track.iconAt ?? enterAt;
   const iconAge = icon && f >= iconAt ? f - iconAt : -1;
 
@@ -234,6 +240,8 @@ export function computeActor(
     headPitch: track.headPitch ?? 0,
     icon,
     iconAge,
+    iconX,
+    iconY,
     jumpAge,
     jumpHeight,
     pale: fx.pale ?? 0,
