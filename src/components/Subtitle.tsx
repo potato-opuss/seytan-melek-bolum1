@@ -87,7 +87,7 @@ export const Subtitle: React.FC<{words: Word[]; frame: number; fps?: number}> = 
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'baseline',
-          columnGap: fontSize * 0.28,
+          columnGap: fontSize * 0.45,
           rowGap: fontSize * 0.15,
           maxWidth: 1040,
           padding: '0 30px',

@@ -32,7 +32,7 @@ export function parseVtt(vtt) {
     if (idx === -1) continue;
     const [a, b] = lines[idx].split('-->');
     const start = tsToSec(a);
-    const end = tsToSec(b.split(' ')[0]);
+    const end = tsToSec(b.trim().split(/\s+/)[0]);
     const text = lines
       .slice(idx + 1)
       .join(' ')
