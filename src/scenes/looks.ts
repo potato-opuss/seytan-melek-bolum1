@@ -1,4 +1,4 @@
-import {CharacterLook} from '../lib/anim';
+import type {CharacterLook} from '../lib/anim.ts';
 
 export const ALI: CharacterLook = {
   id: 'ali',
@@ -10,13 +10,14 @@ export const ALI: CharacterLook = {
   halo: true,
 };
 
+// Demir: çelik mavisi-gri, yüzü açık, saf siyah yok
 export const DEMIR: CharacterLook = {
   id: 'demir',
-  shirt: '#2c2e35',
-  pants: '#191a1f',
+  shirt: '#2b3340',
+  pants: '#252e3a',
   skin: '#e6c19c',
-  hair: '#121212',
-  shoes: '#0f1014',
+  hair: '#1f1a17',
+  shoes: '#1c222c',
   hood: true,
 };
 
@@ -32,10 +33,10 @@ export function villager(
 ): CharacterLook {
   return {
     id: key,
-    shirt: SHIRTS[i % SHIRTS.length],
-    pants: PANTS[i % PANTS.length],
-    skin: SKINS[i % SKINS.length],
-    hair: HAIRS[i % HAIRS.length],
+    shirt: SHIRTS[((i % SHIRTS.length) + SHIRTS.length) % SHIRTS.length],
+    pants: PANTS[((i % PANTS.length) + PANTS.length) % PANTS.length],
+    skin: SKINS[((i % SKINS.length) + SKINS.length) % SKINS.length],
+    hair: HAIRS[((i % HAIRS.length) + HAIRS.length) % HAIRS.length],
     female: opts.female,
     scale: opts.child ? 0.68 : 1,
   };

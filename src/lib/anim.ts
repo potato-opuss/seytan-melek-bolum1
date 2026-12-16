@@ -1,23 +1,4 @@
-import {ExprName} from '../characters/expressions';
-
-export type Vec2 = [number, number];
-export type EaseName = 'linear' | 'inOut' | 'out' | 'in' | 'backOut';
-
-export const EASE: Record<EaseName, (t: number) => number> = {
-  linear: (t) => t,
-  inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-  out: (t) => 1 - Math.pow(1 - t, 3),
-  in: (t) => t * t * t,
-  backOut: (t) => {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  },
-};
-
-export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-export const clamp01 = (v: number) => clamp(v, 0, 1);
+import type {ExprName} from '../characters/expressions.ts';
 
 export type CharacterLook = {
   id: string;
@@ -26,193 +7,237 @@ export type CharacterLook = {
   skin: string;
   hair: string;
   shoes?: string;
-  hood?: boolean; // Demir kapüşonu
-  halo?: boolean; // Ali halkası
-  scale?: number;
+  halo?: boolean;
+  hood?: boolean;
   female?: boolean;
+  scale?: number;
 };
 
-export type Action =
-  | {type: 'move'; start: number; dur: number; to: Vec2; face?: number; ease?: EaseName}
-  | {type: 'turn'; start: number; dur: number; to: number; ease?: EaseName}
-  | {type: 'head'; start: number; dur: number; yaw?: number; pitch?: number; ease?: EaseName}
-  | {type: 'expr'; start: number; expr: ExprName}
-  | {type: 'wave'; start: number; dur: number}
-  | {type: 'arms'; start: number; dur: number; hold?: boolean} // hold: süre bitince de havada kalır
-  | {type: 'jump'; start: number; dur: number; height?: number}
-  | {type: 'talk'; start: number; dur: number}
-  | {type: 'sack'; start: number; on: boolean}
-  | {type: 'hide'; start: number; hidden: boolean};
+export type IconKind = '!' | '?' | 'cloud' | 'spark' | 'shh';
 
-export type ActorBase = {
+export type RimSpec = {color: string; intensity: number};
+
+export type FaceDir = 'camera' | 'front' | 'back' | 'left' | 'right' | number;
+
+export type Track = {
+  id: string;
   look: CharacterLook;
-  x: number;
-  z: number;
-  rotY?: number;
-  headYaw?: number;
-  headPitch?: number;
+  from: [number, number];
+  to?: [number, number];
+  baseY?: number;
+  face?: FaceDir;
+  faceEnd?: FaceDir;
   expr: ExprName;
+  exprEnd?: ExprName;
+  exprAt?: number;
+  exprDur?: number;
+  walk?: [number, number];
+  enterAt?: number;
+  exitAt?: number;
+  jumpAt?: number;
+  jumpHeight?: number;
+  wave?: boolean;
+  armsUp?: boolean;
   sack?: boolean;
-  hidden?: boolean;
-  actions?: Action[];
+  flower?: string;
+  icon?: IconKind;
+  iconAt?: number;
+  headYaw?: number;
+  headYawAt?: number;
+  headPitch?: number;
+  rim?: RimSpec;
 };
 
 export type ActorState = {
+  id: string;
   look: CharacterLook;
   x: number;
+  yOffset: number;
   z: number;
   rotY: number;
-  headYaw: number;
-  headPitch: number;
+  scale: number;
   expr: ExprName;
   exprFrom: ExprName;
-  exprT: number; // 0..1 (7 karede geçiş)
-  talk: number; // 0..1
-  wave: number; // 0..1
-  armsUp: number; // 0..1
-  yOffset: number;
-  walk: number; // 0..1
-  walkRate: number; // 0 yürüme .. 1 koşma
+  exprT: number;
+  walk: number;
+  walkRate: number;
+  wave: number;
+  armsUp: number;
   sack: boolean;
+  flower: string | null;
   hidden: boolean;
+  headYaw: number;
+  headPitch: number;
+  icon: IconKind | null;
+  iconAge: number;
+  jumpAge: number;
+  jumpHeight: number;
+  pale: number;
+  haloDim: number;
+  rim: RimSpec | null;
 };
 
-const SMOOTH_FRAMES = 7; // ifade geçişi ~7 kare
+export type TrackFx = {pale?: number; haloDim?: number};
 
-function envelope(frame: number, start: number, dur: number, edge = 7): number {
-  if (frame < start || frame > start + dur) return 0;
-  const inT = clamp01((frame - start) / edge);
-  const outT = clamp01((start + dur - frame) / edge);
-  const v = Math.min(inT, outT);
-  return v * v * (3 - 2 * v);
+export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export const smoothstep = (t: number) => {
+  const c = clamp(t, 0, 1);
+  return c * c * (3 - 2 * c);
+};
+
+export const easeInOutCubic = (t: number) => {
+  const c = clamp(t, 0, 1);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+
+export const easeOutCubic = (t: number) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+export const backOut = (t: number) => {
+  const c = clamp(t, 0, 1);
+  const s = 1.70158;
+  return 1 + (s + 1) * Math.pow(c - 1, 3) + s * Math.pow(c - 1, 2);
+};
+
+export const BACK_OUT_CAP = backOut(0.6); // pop zirvesi (~1.1)
+
+export function lerpAngle(a: number, b: number, t: number) {
+  let d = (b - a) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return a + d * t;
 }
 
-/** Aksiyon listesini saf fonksiyonla, verilen kareye göre değerlendirir. */
-export function evaluateActor(base: ActorBase, frame: number): ActorState {
-  let x = base.x;
-  let z = base.z;
-  let rotY = base.rotY ?? 0;
-  let headYaw = base.headYaw ?? 0;
-  let headPitch = base.headPitch ?? 0;
-  let expr: ExprName = base.expr;
-  let exprFrom: ExprName = base.expr;
-  let exprAt = -1000;
-  let talk = 0;
-  let wave = 0;
-  let armsUp = 0;
-  let yOffset = 0;
+export function dirAngle(dir: FaceDir, x: number, z: number, camX: number, camZ: number): number {
+  if (typeof dir === 'number') return dir;
+  switch (dir) {
+    case 'front':
+      return 0;
+    case 'back':
+      return Math.PI;
+    case 'left':
+      return -Math.PI / 2;
+    case 'right':
+      return Math.PI / 2;
+    case 'camera':
+    default:
+      return Math.atan2(camX - x, camZ - z);
+  }
+}
+
+/** Hareket ilerlemesi (0..1) + konum. Kameradan bağımsız. */
+export function actorPos(track: Track, f: number) {
+  const from = track.from;
+  const to = track.to ?? track.from;
+  let p = 1;
+  if (track.walk) {
+    const [a, b] = track.walk;
+    p = smoothstep((f - a) / Math.max(1, b - a));
+  }
+  return {
+    x: from[0] + (to[0] - from[0]) * p,
+    z: from[1] + (to[1] - from[1]) * p,
+    p,
+  };
+}
+
+export function computeActor(
+  track: Track,
+  f: number,
+  camX: number,
+  camZ: number,
+  fx: TrackFx = {},
+): ActorState {
+  const enterAt = track.enterAt ?? 0;
+  const exitAt = track.exitAt ?? Infinity;
+  const hidden = f < enterAt || f > exitAt;
+
+  const pos = actorPos(track, f);
+  const x = pos.x;
+  const z = pos.z;
+
+  // yürüme ağırlığı (4 karede girer, 4 karede çıkar)
   let walk = 0;
-  let walkRate = 0;
-  let sack = !!base.sack;
-  let hidden = !!base.hidden;
-
-  const actions = [...(base.actions ?? [])].sort((a, b) => a.start - b.start);
-
-  for (const a of actions) {
-    switch (a.type) {
-      case 'move': {
-        const fromX = x;
-        const fromZ = z;
-        const fromRot = rotY;
-        if (frame >= a.start) {
-          const t = clamp01((frame - a.start) / Math.max(a.dur, 1));
-          const e = EASE[a.ease ?? 'inOut'](t);
-          x = lerp(fromX, a.to[0], e);
-          z = lerp(fromZ, a.to[1], e);
-          if (a.face !== undefined) {
-            const turnDur = Math.min(a.dur * 0.3, 16);
-            const tt = clamp01((frame - a.start) / Math.max(turnDur, 1));
-            rotY = fromRot + (a.face - fromRot) * EASE.inOut(tt);
-          }
-          if (frame <= a.start + a.dur) {
-            const dist = Math.hypot(a.to[0] - fromX, a.to[1] - fromZ);
-            const speed = dist / Math.max(a.dur, 1); // birim/kare
-            walk = envelope(frame, a.start, a.dur, 8);
-            walkRate = clamp01((speed - 0.02) / 0.08);
-          }
-        }
-        break;
-      }
-      case 'turn': {
-        const fromRot = rotY;
-        if (frame >= a.start) {
-          const t = clamp01((frame - a.start) / Math.max(a.dur, 1));
-          rotY = fromRot + (a.to - fromRot) * EASE[a.ease ?? 'inOut'](t);
-        }
-        break;
-      }
-      case 'head': {
-        const fy = headYaw;
-        const fp = headPitch;
-        if (frame >= a.start) {
-          const t = clamp01((frame - a.start) / Math.max(a.dur, 1));
-          const e = EASE[a.ease ?? 'inOut'](t);
-          if (a.yaw !== undefined) headYaw = lerp(fy, a.yaw, e);
-          if (a.pitch !== undefined) headPitch = lerp(fp, a.pitch, e);
-        }
-        break;
-      }
-      case 'expr': {
-        if (frame >= a.start && a.expr !== expr) {
-          exprFrom = expr;
-          expr = a.expr;
-          exprAt = a.start;
-        }
-        break;
-      }
-      case 'wave': {
-        wave = Math.max(wave, envelope(frame, a.start, a.dur, 8));
-        break;
-      }
-      case 'arms': {
-        const e = a.hold
-          ? frame >= a.start
-            ? envelope(frame, a.start, 10, 8)
-            : 0
-          : envelope(frame, a.start, a.dur, 8);
-        armsUp = Math.max(armsUp, e);
-        break;
-      }
-      case 'jump': {
-        if (frame >= a.start && frame <= a.start + a.dur) {
-          const t = clamp01((frame - a.start) / a.dur);
-          yOffset = Math.sin(Math.PI * t) * (a.height ?? 0.35);
-        }
-        break;
-      }
-      case 'talk': {
-        talk = Math.max(talk, envelope(frame, a.start, a.dur, 4));
-        break;
-      }
-      case 'sack': {
-        if (frame >= a.start) sack = a.on;
-        break;
-      }
-      case 'hide': {
-        if (frame >= a.start) hidden = a.hidden;
-        break;
-      }
-    }
+  let walkRate = 1;
+  if (track.walk) {
+    const [a, b] = track.walk;
+    walk = clamp((f - a + 2) / 4, 0, 1) * clamp((b - f + 2) / 4, 0, 1);
+    const from = track.from;
+    const to = track.to ?? track.from;
+    const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const secs = Math.max(1, b - a) / 30;
+    walkRate = clamp((dist / secs) / 3.2, 0.5, 1.35);
   }
 
-  const exprT = clamp01((frame - exprAt) / SMOOTH_FRAMES);
+  // yön
+  const dir = track.face ?? 'camera';
+  let rotY = dirAngle(dir, x, z, camX, camZ);
+  if (track.faceEnd !== undefined) {
+    const d2 = dirAngle(track.faceEnd, x, z, camX, camZ);
+    rotY = lerpAngle(rotY, d2, smoothstep(pos.p));
+  }
+
+  // ifade geçişi
+  const exprDur = track.exprDur ?? 7;
+  let exprFrom: ExprName = track.expr;
+  let expr: ExprName = track.expr;
+  let exprT = 1;
+  if (track.exprEnd && f >= (track.exprAt ?? 0)) {
+    exprFrom = track.expr;
+    expr = track.exprEnd;
+    exprT = easeInOutCubic(clamp((f - (track.exprAt ?? 0)) / exprDur, 0, 1));
+  }
+
+  // zıplama (4 ön hazırlık, 10 havada, 8 iniş)
+  const jumpAt = track.jumpAt;
+  const jumpAge = jumpAt !== undefined && f >= jumpAt ? f - jumpAt : -1;
+  const jumpHeight = track.jumpHeight ?? 0.55;
+  let jumpY = 0;
+  if (jumpAge >= 4 && jumpAge < 14) {
+    const t = (jumpAge - 4) / 10;
+    jumpY = 4 * t * (1 - t) * jumpHeight;
+  }
+
+  // kafa çevirme
+  const hy = track.headYaw ?? 0;
+  const hyAt = track.headYawAt ?? 0;
+  const headYaw = hy * smoothstep(clamp((f - hyAt) / 10, 0, 1));
+
+  // ikon
+  const icon = track.icon ?? null;
+  const iconAt = track.iconAt ?? enterAt;
+  const iconAge = icon && f >= iconAt ? f - iconAt : -1;
+
+  const rim = track.rim ?? null;
+
   return {
-    look: base.look,
+    id: track.id,
+    look: track.look,
     x,
+    yOffset: (track.baseY ?? 0) + jumpY,
     z,
     rotY,
-    headYaw,
-    headPitch,
+    scale: track.look.scale ?? 1,
     expr,
     exprFrom,
     exprT,
-    talk,
-    wave,
-    armsUp,
-    yOffset,
     walk,
     walkRate,
-    sack,
+    wave: track.wave ? 1 : 0,
+    armsUp: track.armsUp ? 1 : 0,
+    sack: !!track.sack,
+    flower: track.flower ?? null,
     hidden,
+    headYaw,
+    headPitch: track.headPitch ?? 0,
+    icon,
+    iconAge,
+    jumpAge,
+    jumpHeight,
+    pale: fx.pale ?? 0,
+    haloDim: fx.haloDim ?? 0,
+    rim,
   };
 }

@@ -1,41 +1,52 @@
 # Şeytan mı Melek mi? — Bölüm 1
 
 Roblox tarzı blok (kutu) karakterlerle 3D köy hikayesi. Remotion + TypeScript + Three.js (@remotion/three, @react-three/fiber).
-Dikey 1080x1920, 30 fps. Toplam süre seslendirmenin süresine bağlıdır (`src/timing.json`).
+Dikey 1080x1920, 30 fps, **1290 kare (43 sn)**, 8 sahne / 23 plan, **ses yok** (videoya müzik ayrı eklenir).
 
 ## Yapı
 
-- `src/scenes.json` — her sahnenin metni, ortamı (day/sunset/night), başlıkları
-- `src/timing.json` — edge-tts ile üretilen mp3 süreleri, kare sayıları, VTT'den çıkan kelime zamanları
-- `public/audio/sahneN.mp3` + `sahneN.vtt` — seslendirme ve altyazı (repoda hazır, render internetsiz çalışır)
-- `public/fonts/` — Noto Sans Regular / Bold / Black (Türkçe karakterler)
-- `src/world/` — 3D köy: evler, taş yol, çitler, ağaçlar, kuyu, çeşme, fenerler, tepeler, bulutlar, ay/yıldızlar, ışık presetleri
-- `src/characters/` — blok karakter (kutu gövde/kafa/kol/bacak), canvas yüz dokusu, 8 ifade + 7 karelik geçiş, göz kırpma, konuşma ağzı
-- `src/scenes/scene1..6.ts` — sahne sahneleri: aksiyonlar kelime zamanlarına bağlı (sebepsiz hareket yok)
-- `src/components/` — Stage (ThreeCanvas + ışıklar + kamera), Subtitle (kelime vurgulu altyazı), Title
-- `scripts/generate-audio.mjs` — edge-tts ile ses üretir, ffprobe süresi ölçer, timing.json yazar
+- `src/lib/timeline.ts` — tek doğruluk kaynağı: 8 sahne, 23 plan (kamera from/to/lookAt/fov, aktör track'leri, altyazı, efektler), `camAt`, `computeActor`, `occludedProps`, `subWindow`
+- `src/lib/anim.ts` — hareket/ifade/zıplama/ikon matematiği (render ve check aynı fonksiyonu kullanır)
+- `src/lib/geom.ts` — projeksiyon + segment-AABB (kadraj ve engel testi)
+- `src/lib/fonts.ts` — Noto Sans (Regular/Bold/Black) yükleme
+- `src/world/dioramas.ts` — 3 dioramanın prop verisi (square / road / well); engel AABB'leri buradan
+- `src/world/Diorama.tsx` — zemin, tepeler, ay/güneş, bulut, yıldız + prop mesh'leri (ev, ağaç, çit, fener, çeşme, kuyu)
+- `src/world/env.ts` — day / sunset / night ışık presetleri
+- `src/characters/Character.tsx` — blok karakter: canvas yüz (8 ifade, 7 kare geçiş), göz kırpma, yürüme + toz, zıplama squash/stretch, çiçek, çuval, halka (sönümlenebilir), soluklaşma
+- `src/characters/Icon.tsx` — `! ? spark cloud shh` ikonları (pop animasyonlu)
+- `src/characters/expressions.ts` — yüz çizimi ve ifade parametreleri
+- `src/scenes/looks.ts` — Ali / Demir / köylü görünümleri
+- `src/components/Stage.tsx` — ThreeCanvas, ışıklar, kamera rig, rim ışıkları, engel gizleme
+- `src/components/ShotFx.tsx` — kuyu ışık sütunu, zemin küpleri, patlama, duman, çeşme, çuval parıltısı, gölgeler
+- `src/components/Overlays.tsx` — altyazı (sarı blok + anahtar kelime vurgusu), başlık, flaş, kapanış kartı
+- `src/components/SceneView.tsx` — kare → sahne/plan çözümü, katmanların birleşimi
+- `src/Main.tsx`, `src/Root.tsx` — `Main` 1290 kare, `Preview` 90 kare, `Scene` (prop `sceneId`, süre otomatik)
+- `scripts/check.mts` — `npm run check`: altyazı zamanlaması + kadraj + plan boyutu + engel + çakışma doğrulaması
 - `scripts/render-scene.mjs` — tek sahne render yardımcısı
-- `.github/workflows/render.yml` — GitHub Actions: preview / scene / full render, GL fallback (swangle → swiftshader → angle)
+- `.github/workflows/render.yml` — Actions: preview / scene / full, GL fallback (swangle → swiftshader → angle) + siyah kare kontrolü, artifact + Release
+- `public/fonts/` — Noto Sans Regular / Bold / Black
 
 ## Komutlar
 
 ```bash
 npm install
-npm run audio          # sesleri + timing.json üretir (edge-tts, ffprobe gerekir)
+npm run check          # altyazı/kadraj/engel doğrulaması (render öncesi zorunlu)
 npm run typecheck      # TypeScript kontrolü
 npm run studio         # Remotion Studio
-npm run render:preview # ilk 90 kare (Main kompozisyonunun ilk 3 saniyesi)
+npm run render:preview # ilk 90 kare
 npm run render:full    # tüm video
 npm run render:scene -- 3   # tek sahne (sahne no, opsiyonel gl)
 ```
 
+## Altyazı kuralı
+
+- Her plan en fazla 1 altyazı bloğu; metin max 6 kelime.
+- Başlangıç = `afterActor` aktörünün sahneye girdiği kare (`enterAt`) + 6 kare (oturma payı). Elle kare numarası yazılmaz.
+- Anahtar kelimeler metinde `*MELEK*`, `*ŞEYTAN*`, `*BOOM*` ile işaretlenir; beyaz + büyük + hafif sarsıntı olur.
+- Altyazı ekran yüksekliğinin %62'sinden başlar; `npm run check` her altyazıda ilgili karakterin kafasının %60'ın üstünde ve engelsiz olduğunu doğrular.
+
 ## Render modları (GitHub Actions)
 
 - Push (main) → otomatik **preview** render
-- Elle: Actions → Render → Run workflow → `mode` (preview / scene / full), `scene`, `gl`
+- Elle: Actions → Render → Run workflow → `mode` (preview / scene / full), `scene` (1-8), `gl`
 - Çıktı hem artifact hem GitHub Release olarak yüklenir
-
-## Altyazı ve zamanlama
-
-VTT süreleri kelimelere bölünür; `src/scenes/sceneN.ts` içindeki `F('kelime')` çağrıları aksiyonları
-(sallama, yürüme, ifade değişimi, patlama vb.) doğrudan anlatımdaki kelimenin zamanına bağlar.

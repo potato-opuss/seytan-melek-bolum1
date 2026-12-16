@@ -12,7 +12,7 @@ on:
         default: preview
         options: [preview, scene, full]
       scene:
-        description: 'Sahne numarası (sadece mode=scene için, 1-6)'
+        description: 'Sahne numarası (sadece mode=scene için, 1-8)'
         type: string
         default: '1'
       gl:

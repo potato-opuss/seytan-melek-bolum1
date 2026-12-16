@@ -1,17 +1,20 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
-import {ScenePlayer} from './components/ScenePlayer';
-import {SCENES} from './lib/timing';
+import {useCurrentFrame} from 'remotion';
+import {TimelineView} from './components/SceneView';
+import {getScene} from './lib/timeline';
 
-export const Main: React.FC = () => {
-  return (
-    <AbsoluteFill style={{backgroundColor: '#000000'}}>
-      {SCENES.map((s) => (
-        <Sequence key={s.id} from={s.startFrame} durationInFrames={s.frames} name={`Sahne ${s.id} — ${s.name}`}>
-          <ScenePlayer sceneId={s.id} />
-          <Audio src={staticFile(s.mp3)} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
-  );
+export const MainVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return <TimelineView absFrame={frame} />;
+};
+
+export const PreviewVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return <TimelineView absFrame={frame} />;
+};
+
+export const SceneVideo: React.FC<{sceneId: number}> = ({sceneId}) => {
+  const frame = useCurrentFrame();
+  const sc = getScene(Number(sceneId) || 1);
+  return <TimelineView absFrame={sc.start + frame} />;
 };

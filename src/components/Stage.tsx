@@ -2,113 +2,105 @@ import React, {useLayoutEffect} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
+import {ENVS} from '../world/env';
+import {Diorama} from '../world/Diorama';
 import {Character} from '../characters/Character';
-import {ActorState} from '../lib/anim';
-import {ENVS, EnvName} from '../world/env';
-import {ForegroundItem, Village} from '../world/Village';
+import {ShotFx} from './ShotFx';
+import {camAt, occludedProps, HEIGHT, WIDTH, type Shot} from '../lib/timeline';
+import {clamp, computeActor, smoothstep} from '../lib/anim';
+import {norm} from '../lib/geom';
 
-export type CameraView = {
-  pos: [number, number, number];
-  target: [number, number, number];
-  fov?: number;
-};
+type Cam = ReturnType<typeof camAt>;
 
-const CameraRig: React.FC<{view: CameraView}> = ({view}) => {
-  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-  camera.position.set(view.pos[0], view.pos[1], view.pos[2]);
-  if (view.fov && camera.isPerspectiveCamera) {
-    if (camera.fov !== view.fov) {
-      camera.fov = view.fov;
-      camera.updateProjectionMatrix();
-    }
-  }
-  camera.lookAt(view.target[0], view.target[1], view.target[2]);
-  camera.updateMatrixWorld();
+const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
+  const {camera} = useThree();
   useLayoutEffect(() => {
-    camera.updateMatrixWorld();
-  }, [camera, view]);
+    const c = camera as THREE.PerspectiveCamera;
+    c.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+    c.fov = cam.fov;
+    c.aspect = WIDTH / HEIGHT;
+    c.near = 0.1;
+    c.far = 300;
+    c.lookAt(cam.lookAt[0], cam.lookAt[1], cam.lookAt[2]);
+    c.updateProjectionMatrix();
+  });
   return null;
 };
 
-export type StageProps = {
-  width: number;
-  height: number;
-  env: EnvName;
-  frame: number;
-  actors: ActorState[];
-  camera: CameraView;
-  foreground?: ForegroundItem[];
-  litLamps?: number[];
-  water?: number;
-  wellGlow?: number;
-  ripple?: number;
-  dim?: number;
-};
+export const Stage: React.FC<{shot: Shot; f: number}> = ({shot, f}) => {
+  const env = ENVS[shot.env];
+  const cam = camAt(shot, f);
+  const hidden = occludedProps(shot, f);
+  const fx = shot.fx;
+  const prog = clamp(f / Math.max(1, shot.dur - 1), 0, 1);
+  const grow = smoothstep(clamp(prog / 0.75, 0, 1));
+  const tfx = {pale: (fx?.pale ?? 0) * grow, haloDim: (fx?.haloDim ?? 0) * grow};
+  const actors = shot.tracks.map((tr, i) => ({
+    st: computeActor(tr, f, cam.pos[0], cam.pos[2], tfx),
+    i,
+  }));
 
-export const Stage: React.FC<StageProps> = ({
-  width,
-  height,
-  env,
-  frame,
-  actors,
-  camera,
-  foreground,
-  litLamps,
-  water = 0,
-  wellGlow = 0,
-  ripple = 0,
-  dim = 0,
-}) => {
-  const p = ENVS[env];
   return (
     <ThreeCanvas
-      width={width}
-      height={height}
-      shadows={p.shadows}
-      camera={{fov: camera.fov ?? 45, near: 0.1, far: 160, position: camera.pos}}
-      gl={{antialias: true, powerPreference: 'high-performance'}}
-      style={{position: 'absolute', inset: 0}}
+      width={WIDTH}
+      height={HEIGHT}
+      shadows
+      camera={{fov: 35, near: 0.1, far: 300, position: [0, 1.5, 5]}}
+      gl={{antialias: true, preserveDrawingBuffer: true}}
     >
-      <color attach="background" args={[p.bg]} />
-      <fog attach="fog" args={[p.fog, p.fogNear, p.fogFar]} />
-      <CameraRig view={camera} />
+      <color attach="background" args={[env.bg]} />
+      <fog attach="fog" args={[env.fog, env.fogNear, env.fogFar]} />
+      <CameraRig cam={cam} />
 
-      {/* IŞIKLAR (gündüz / gün batımı / gece ayrı ayar) */}
-      <ambientLight color={p.ambientColor} intensity={p.ambientIntensity} />
-      <hemisphereLight args={[p.hemiSky, p.hemiGround, p.hemiIntensity]} />
+      <ambientLight intensity={env.ambientIntensity} color={env.ambientColor} />
+      <hemisphereLight args={[env.hemiSky, env.hemiGround, env.hemiIntensity]} />
       <directionalLight
-        position={p.sunPos}
-        color={p.sunColor}
-        intensity={p.sunIntensity}
-        castShadow={p.shadows}
+        castShadow
+        color={env.sunColor}
+        intensity={env.sunIntensity}
+        position={env.sunPos}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
+        shadow-camera-left={-18}
+        shadow-camera-right={18}
+        shadow-camera-top={18}
+        shadow-camera-bottom={-18}
         shadow-camera-near={1}
-        shadow-camera-far={70}
-        shadow-camera-left={-16}
-        shadow-camera-right={16}
-        shadow-camera-top={16}
-        shadow-camera-bottom={-16}
-        shadow-bias={-0.0008}
+        shadow-camera-far={80}
+        shadow-bias={-0.0006}
       />
-      {/* gece ekstra hafif dolgu (karakterler görünsün) */}
-      {env === 'night' ? <directionalLight position={[0, 9, 10]} intensity={0.35} color="#8a9be0" /> : null}
-      {env === 'sunset' ? <directionalLight position={[0, 6, 14]} intensity={0.35} color="#ffd0a8" /> : null}
-
-      <Village
-        env={env}
-        frame={frame}
-        foreground={foreground}
-        litLamps={litLamps}
-        water={water}
-        wellGlow={wellGlow}
-        ripple={ripple}
-        dim={dim}
+      <directionalLight
+        color="#cfe0ff"
+        intensity={env.fillIntensity}
+        position={[cam.pos[0] * 0.35, 6, Math.max(8, cam.pos[2]) + 4]}
       />
 
-      {actors.map((a, i) => (
-        <Character key={a.look.id} state={a} frame={frame} index={i} />
+      <Diorama name={shot.diorama} env={env} hidden={hidden} fountain={fx?.fountain} />
+      <ShotFx shot={shot} f={f} />
+
+      {actors.map(({st, i}) => (
+        <Character key={`${st.id}-${i}`} state={st} frame={f} index={i} />
       ))}
+
+      {/* Rim ışıkları: karakterin arkasından, kamera yönüne göre */}
+      {actors.map(({st, i}) => {
+        if (st.hidden || !st.rim) return null;
+        const dir = norm([st.x - cam.pos[0], 0, st.z - cam.pos[2]]);
+        return (
+          <pointLight
+            key={`rim-${i}`}
+            position={[
+              st.x + dir[0] * 1.05 + 0.25,
+              st.yOffset + 1.55 * st.scale + 0.55,
+              st.z + dir[2] * 1.05,
+            ]}
+            color={st.rim.color}
+            intensity={st.rim.intensity}
+            distance={5}
+            decay={1.4}
+          />
+        );
+      })}
     </ThreeCanvas>
   );
 };
