@@ -177,9 +177,9 @@ const scene2: ShotDef[] = [
     env: 'day',
     size: 'medium',
     camera: {
-      from: [3.4, 1.5, 4.2],
-      to: [2.9, 1.47, 3.7],
-      lookAt: {actor: 'demir', dy: 1.05},
+      from: [4.4, 1.72, 5.4],
+      to: [3.9, 1.68, 4.9],
+      lookAt: {actor: 'demir', dy: 1.02},
       fov: 38,
     },
     tracks: [
