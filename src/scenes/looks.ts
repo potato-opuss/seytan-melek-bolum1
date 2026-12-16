@@ -13,11 +13,11 @@ export const ALI: CharacterLook = {
 // Demir: çelik mavisi-gri, yüzü açık, saf siyah yok
 export const DEMIR: CharacterLook = {
   id: 'demir',
-  shirt: '#2b3340',
-  pants: '#2a3442',
+  shirt: '#52637a',
+  pants: '#48586c',
   skin: '#e6c19c',
-  hair: '#1f1a17',
-  shoes: '#1c222c',
+  hair: '#3a2a20',
+  shoes: '#3b4858',
   hood: true,
 };
 
