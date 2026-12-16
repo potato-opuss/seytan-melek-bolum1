@@ -561,10 +561,10 @@ const scene6: ShotDef[] = [
     env: 'night',
     size: 'medium',
     camera: {
-      from: [7.8, 1.55, 3.4],
-      to: [7.0, 1.5, 2.9],
+      from: [8.8, 2.05, 5.4],
+      to: [7.9, 1.95, 4.7],
       lookAt: {actor: 'ali', dy: 1.15},
-      fov: 35,
+      fov: 40,
     },
     tracks: [
       {
@@ -599,10 +599,10 @@ const scene6: ShotDef[] = [
     env: 'night',
     size: 'medium',
     camera: {
-      from: [4.6, 2.0, 6.4],
-      to: [3.8, 2.1, 5.4],
-      lookAt: {actor: 'ali', dy: 1.15},
-      fov: 35,
+      from: [5.2, 2.05, 7.6],
+      to: [4.4, 2.0, 6.7],
+      lookAt: {actor: 'ali', dy: 1.12},
+      fov: 38,
     },
     tracks: [
       {
@@ -610,8 +610,7 @@ const scene6: ShotDef[] = [
         look: ALI,
         from: [1.5, 1.7],
         to: [1.0, 1.35],
-        face: 'back',
-        walk: [2, 50],
+        face: 'camera',
         expr: 'shocked',
         rim: RIM_NIGHT,
       },
@@ -620,8 +619,7 @@ const scene6: ShotDef[] = [
         look: DEMIR,
         from: [0.2, 1.8],
         to: [-0.35, 1.5],
-        face: 'back',
-        walk: [4, 52],
+        face: 'camera',
         expr: 'shocked',
         sack: true,
         rim: RIM_NIGHT,
