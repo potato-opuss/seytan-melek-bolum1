@@ -496,6 +496,8 @@ const scene5: ShotDef[] = [
         expr: 'sly',
         icon: 'shh',
         iconAt: 10,
+        iconX: 0.8,
+        iconY: 1.92,
         rim: RIM_DAY,
       },
     ],
