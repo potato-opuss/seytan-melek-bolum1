@@ -734,7 +734,7 @@ const scene8: ShotDef[] = [
   }),
   shot({
     id: '8B',
-    dur: 30,
+    dur: 60,
     diorama: 'well',
     env: 'night',
     size: 'fx',
