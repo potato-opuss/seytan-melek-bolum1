@@ -222,7 +222,7 @@ const scene2: ShotDef[] = [
         headPitch: 0.14,
         icon: 'cloud',
         iconAt: 10,
-        iconX: 0.9,
+        iconX: 0.62,
         iconY: 1.92,
         rim: RIM_DAY,
       },
