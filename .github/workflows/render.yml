@@ -66,7 +66,7 @@ jobs:
             echo "gl=swangle" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Render (GL fallback: swangle → swiftshader → angle)
+      - name: 'Render (GL fallback: swangle → swiftshader → angle)'
         id: render
         run: |
           set -u
