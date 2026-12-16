@@ -86,7 +86,7 @@ export const Icon: React.FC<{kind: IconKind; age: number; x?: number; y?: number
   const baseY = y + bob;
 
   if (kind === '!' || kind === '?' || kind === 'shh') {
-    const s = (kind === 'shh' ? 0.86 : 1.0) * pop;
+    const s = (kind === 'shh' ? 0.72 : 1.0) * pop;
     return (
       <group position={[x, baseY, 0]} scale={[s, s, s]}>
         <sprite material={spriteMat} scale={[1, 1, 1]} renderOrder={10} />
