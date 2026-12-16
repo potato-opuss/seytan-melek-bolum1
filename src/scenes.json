@@ -1,0 +1,55 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "padSeconds": 0.3,
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "+8%",
+  "pitch": "+3Hz",
+  "scenes": [
+    {
+      "id": 1,
+      "slug": "sahne1",
+      "name": "Köy Meydanı — Gün Batımı",
+      "env": "sunset",
+      "text": "Dur dur, gitme! Bu hikayeyi sonuna kadar izle, çünkü sonunda her şey değişecek. Bir köy düşün. Bu köyde iki kardeş yaşıyordu: Ali ve Demir. Herkes Ali'ye Melek derdi. Demir'e ise... Şeytan.",
+      "title": "KİM GERÇEKTEN ŞEYTAN?"
+    },
+    {
+      "id": 2,
+      "slug": "sahne2",
+      "name": "Köy Meydanı — Gün Işığı",
+      "env": "day",
+      "text": "Ali her sabah selam verirdi, herkes ona gülümserdi. Demir sokaktan geçse, anneler çocuklarını içeri çekerdi. Yani Demir'in suçu neydi? Hiçbir şey! Ama köy ona çoktan karar vermişti."
+    },
+    {
+      "id": 3,
+      "slug": "sahne3",
+      "name": "Gece — Demir'in Yolculuğu",
+      "env": "night",
+      "text": "Bir gece, herkes uyurken, Demir sessizce evden çıktı. Sırtında kocaman bir çuval vardı. Peki nereye gidiyordu? İşte asıl soru bu!"
+    },
+    {
+      "id": 4,
+      "slug": "sahne4",
+      "name": "Sabah — Çeşme",
+      "env": "day",
+      "text": "Sabah olunca köylüler çeşmeye koştu. Çeşme kuruydu, ama bir gece içinde dolmuştu! Herkes hemen bağırdı: Ali yaptı, bu bir mucize! Ali ise sadece gülümsedi."
+    },
+    {
+      "id": 5,
+      "slug": "sahne5",
+      "name": "Köy Meydanı — Ali'nin Bakışı",
+      "env": "day",
+      "text": "Ama bir kişi gerçeği biliyordu. Ali, çeşmeyi kimin doldurduğunu çok iyi biliyordu. Ve susuyordu. Neden mi? Birazdan anlayacaksın."
+    },
+    {
+      "id": 6,
+      "slug": "sahne6",
+      "name": "Gece — Kuyu",
+      "env": "night",
+      "text": "O gece kuyunun dibinden garip bir ses geldi. Demir koştu, Ali de peşinden. Ve sonra... BOOM! Kuyudan öyle bir ışık çıktı ki! Ne gördüler mi? Bölüm 2'de anlatacağım, takip etmeyi unutma!",
+      "endTitle": "BÖLÜM 2 YAKINDA"
+    }
+  ]
+}

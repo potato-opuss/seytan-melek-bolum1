@@ -1,0 +1,852 @@
+{
+  "fps": 30,
+  "padSeconds": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "slug": "sahne1",
+      "env": "sunset",
+      "name": "Köy Meydanı — Gün Batımı",
+      "mp3": "audio/sahne1.mp3",
+      "vtt": "audio/sahne1.vtt",
+      "duration": 19.272,
+      "padded": 19.572,
+      "frames": 588,
+      "start": 0,
+      "startFrame": 0,
+      "words": [
+        {
+          "w": "Dur",
+          "start": 0.1,
+          "end": 0.103
+        },
+        {
+          "w": "dur,",
+          "start": 0.103,
+          "end": 0.107
+        },
+        {
+          "w": "gitme!",
+          "start": 0.107,
+          "end": 0.11
+        },
+        {
+          "w": "Bu",
+          "start": 2.175,
+          "end": 2.176
+        },
+        {
+          "w": "hikayeyi",
+          "start": 2.176,
+          "end": 2.177
+        },
+        {
+          "w": "sonuna",
+          "start": 2.177,
+          "end": 2.178
+        },
+        {
+          "w": "kadar",
+          "start": 2.178,
+          "end": 2.179
+        },
+        {
+          "w": "izle,",
+          "start": 2.179,
+          "end": 2.18
+        },
+        {
+          "w": "çünkü",
+          "start": 2.18,
+          "end": 2.181
+        },
+        {
+          "w": "sonunda",
+          "start": 2.181,
+          "end": 2.182
+        },
+        {
+          "w": "her",
+          "start": 2.182,
+          "end": 2.183
+        },
+        {
+          "w": "şey",
+          "start": 2.183,
+          "end": 2.184
+        },
+        {
+          "w": "değişecek.",
+          "start": 2.184,
+          "end": 2.185
+        },
+        {
+          "w": "Bir",
+          "start": 7.013,
+          "end": 7.016
+        },
+        {
+          "w": "köy",
+          "start": 7.016,
+          "end": 7.02
+        },
+        {
+          "w": "düşün.",
+          "start": 7.02,
+          "end": 7.023
+        },
+        {
+          "w": "Bu",
+          "start": 9.016,
+          "end": 9.017
+        },
+        {
+          "w": "köyde",
+          "start": 9.017,
+          "end": 9.018
+        },
+        {
+          "w": "iki",
+          "start": 9.018,
+          "end": 9.02
+        },
+        {
+          "w": "kardeş",
+          "start": 9.02,
+          "end": 9.021
+        },
+        {
+          "w": "yaşıyordu:",
+          "start": 9.021,
+          "end": 9.022
+        },
+        {
+          "w": "Ali",
+          "start": 9.022,
+          "end": 9.024
+        },
+        {
+          "w": "ve",
+          "start": 9.024,
+          "end": 9.025
+        },
+        {
+          "w": "Demir.",
+          "start": 9.025,
+          "end": 9.026
+        },
+        {
+          "w": "Herkes",
+          "start": 12.916,
+          "end": 12.918
+        },
+        {
+          "w": "Ali'ye",
+          "start": 12.918,
+          "end": 12.921
+        },
+        {
+          "w": "Melek",
+          "start": 12.921,
+          "end": 12.924
+        },
+        {
+          "w": "derdi.",
+          "start": 12.924,
+          "end": 12.926
+        },
+        {
+          "w": "Demir'e",
+          "start": 15.59,
+          "end": 15.595
+        },
+        {
+          "w": "ise...",
+          "start": 15.595,
+          "end": 15.6
+        },
+        {
+          "w": "Şeytan.",
+          "start": 17.638,
+          "end": 17.648
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "sahne2",
+      "env": "day",
+      "name": "Köy Meydanı — Gün Işığı",
+      "mp3": "audio/sahne2.mp3",
+      "vtt": "audio/sahne2.vtt",
+      "duration": 16.392,
+      "padded": 16.692,
+      "frames": 501,
+      "start": 19.6,
+      "startFrame": 588,
+      "words": [
+        {
+          "w": "Ali",
+          "start": 0.1,
+          "end": 0.101
+        },
+        {
+          "w": "her",
+          "start": 0.101,
+          "end": 0.103
+        },
+        {
+          "w": "sabah",
+          "start": 0.103,
+          "end": 0.104
+        },
+        {
+          "w": "selam",
+          "start": 0.104,
+          "end": 0.105
+        },
+        {
+          "w": "verirdi,",
+          "start": 0.105,
+          "end": 0.106
+        },
+        {
+          "w": "herkes",
+          "start": 0.106,
+          "end": 0.108
+        },
+        {
+          "w": "ona",
+          "start": 0.108,
+          "end": 0.109
+        },
+        {
+          "w": "gülümserdi.",
+          "start": 0.109,
+          "end": 0.11
+        },
+        {
+          "w": "Demir",
+          "start": 4.293,
+          "end": 4.294
+        },
+        {
+          "w": "sokaktan",
+          "start": 4.294,
+          "end": 4.296
+        },
+        {
+          "w": "geçse,",
+          "start": 4.296,
+          "end": 4.297
+        },
+        {
+          "w": "anneler",
+          "start": 4.297,
+          "end": 4.299
+        },
+        {
+          "w": "çocuklarını",
+          "start": 4.299,
+          "end": 4.3
+        },
+        {
+          "w": "içeri",
+          "start": 4.3,
+          "end": 4.302
+        },
+        {
+          "w": "çekerdi.",
+          "start": 4.302,
+          "end": 4.303
+        },
+        {
+          "w": "Yani",
+          "start": 8.854,
+          "end": 8.856
+        },
+        {
+          "w": "Demir'in",
+          "start": 8.856,
+          "end": 8.859
+        },
+        {
+          "w": "suçu",
+          "start": 8.859,
+          "end": 8.861
+        },
+        {
+          "w": "neydi?",
+          "start": 8.861,
+          "end": 8.864
+        },
+        {
+          "w": "Hiçbir",
+          "start": 11.435,
+          "end": 11.44
+        },
+        {
+          "w": "şey!",
+          "start": 11.44,
+          "end": 11.445
+        },
+        {
+          "w": "Ama",
+          "start": 13.229,
+          "end": 13.231
+        },
+        {
+          "w": "köy",
+          "start": 13.231,
+          "end": 13.232
+        },
+        {
+          "w": "ona",
+          "start": 13.232,
+          "end": 13.234
+        },
+        {
+          "w": "çoktan",
+          "start": 13.234,
+          "end": 13.236
+        },
+        {
+          "w": "karar",
+          "start": 13.236,
+          "end": 13.237
+        },
+        {
+          "w": "vermişti.",
+          "start": 13.237,
+          "end": 13.239
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "sahne3",
+      "env": "night",
+      "name": "Gece — Demir'in Yolculuğu",
+      "mp3": "audio/sahne3.mp3",
+      "vtt": "audio/sahne3.vtt",
+      "duration": 12.336,
+      "padded": 12.636,
+      "frames": 380,
+      "start": 36.3,
+      "startFrame": 1089,
+      "words": [
+        {
+          "w": "Bir",
+          "start": 0.1,
+          "end": 0.101
+        },
+        {
+          "w": "gece,",
+          "start": 0.101,
+          "end": 0.103
+        },
+        {
+          "w": "herkes",
+          "start": 0.103,
+          "end": 0.104
+        },
+        {
+          "w": "uyurken,",
+          "start": 0.104,
+          "end": 0.105
+        },
+        {
+          "w": "Demir",
+          "start": 0.105,
+          "end": 0.106
+        },
+        {
+          "w": "sessizce",
+          "start": 0.106,
+          "end": 0.108
+        },
+        {
+          "w": "evden",
+          "start": 0.108,
+          "end": 0.109
+        },
+        {
+          "w": "çıktı.",
+          "start": 0.109,
+          "end": 0.11
+        },
+        {
+          "w": "Sırtında",
+          "start": 4.756,
+          "end": 4.758
+        },
+        {
+          "w": "kocaman",
+          "start": 4.758,
+          "end": 4.76
+        },
+        {
+          "w": "bir",
+          "start": 4.76,
+          "end": 4.762
+        },
+        {
+          "w": "çuval",
+          "start": 4.762,
+          "end": 4.764
+        },
+        {
+          "w": "vardı.",
+          "start": 4.764,
+          "end": 4.766
+        },
+        {
+          "w": "Peki",
+          "start": 7.731,
+          "end": 7.734
+        },
+        {
+          "w": "nereye",
+          "start": 7.734,
+          "end": 7.738
+        },
+        {
+          "w": "gidiyordu?",
+          "start": 7.738,
+          "end": 7.741
+        },
+        {
+          "w": "İşte",
+          "start": 10.023,
+          "end": 10.025
+        },
+        {
+          "w": "asıl",
+          "start": 10.025,
+          "end": 10.028
+        },
+        {
+          "w": "soru",
+          "start": 10.028,
+          "end": 10.03
+        },
+        {
+          "w": "bu!",
+          "start": 10.03,
+          "end": 10.033
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "sahne4",
+      "env": "day",
+      "name": "Sabah — Çeşme",
+      "mp3": "audio/sahne4.mp3",
+      "vtt": "audio/sahne4.vtt",
+      "duration": 13.968,
+      "padded": 14.268,
+      "frames": 429,
+      "start": 48.967,
+      "startFrame": 1469,
+      "words": [
+        {
+          "w": "Sabah",
+          "start": 0.1,
+          "end": 0.102
+        },
+        {
+          "w": "olunca",
+          "start": 0.102,
+          "end": 0.104
+        },
+        {
+          "w": "köylüler",
+          "start": 0.104,
+          "end": 0.106
+        },
+        {
+          "w": "çeşmeye",
+          "start": 0.106,
+          "end": 0.108
+        },
+        {
+          "w": "koştu.",
+          "start": 0.108,
+          "end": 0.11
+        },
+        {
+          "w": "Çeşme",
+          "start": 3.31,
+          "end": 3.311
+        },
+        {
+          "w": "kuruydu,",
+          "start": 3.311,
+          "end": 3.313
+        },
+        {
+          "w": "ama",
+          "start": 3.313,
+          "end": 3.314
+        },
+        {
+          "w": "bir",
+          "start": 3.314,
+          "end": 3.316
+        },
+        {
+          "w": "gece",
+          "start": 3.316,
+          "end": 3.317
+        },
+        {
+          "w": "içinde",
+          "start": 3.317,
+          "end": 3.319
+        },
+        {
+          "w": "dolmuştu!",
+          "start": 3.319,
+          "end": 3.32
+        },
+        {
+          "w": "Herkes",
+          "start": 6.863,
+          "end": 6.864
+        },
+        {
+          "w": "hemen",
+          "start": 6.864,
+          "end": 6.865
+        },
+        {
+          "w": "bağırdı:",
+          "start": 6.865,
+          "end": 6.867
+        },
+        {
+          "w": "Ali",
+          "start": 6.867,
+          "end": 6.868
+        },
+        {
+          "w": "yaptı,",
+          "start": 6.868,
+          "end": 6.869
+        },
+        {
+          "w": "bu",
+          "start": 6.869,
+          "end": 6.87
+        },
+        {
+          "w": "bir",
+          "start": 6.87,
+          "end": 6.872
+        },
+        {
+          "w": "mucize!",
+          "start": 6.872,
+          "end": 6.873
+        },
+        {
+          "w": "Ali",
+          "start": 11.157,
+          "end": 11.159
+        },
+        {
+          "w": "ise",
+          "start": 11.159,
+          "end": 11.162
+        },
+        {
+          "w": "sadece",
+          "start": 11.162,
+          "end": 11.165
+        },
+        {
+          "w": "gülümsedi.",
+          "start": 11.165,
+          "end": 11.167
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "sahne5",
+      "env": "day",
+      "name": "Köy Meydanı — Ali'nin Bakışı",
+      "mp3": "audio/sahne5.mp3",
+      "vtt": "audio/sahne5.vtt",
+      "duration": 12.696,
+      "padded": 12.996,
+      "frames": 390,
+      "start": 63.267,
+      "startFrame": 1898,
+      "words": [
+        {
+          "w": "Ama",
+          "start": 0.1,
+          "end": 0.102
+        },
+        {
+          "w": "bir",
+          "start": 0.102,
+          "end": 0.104
+        },
+        {
+          "w": "kişi",
+          "start": 0.104,
+          "end": 0.106
+        },
+        {
+          "w": "gerçeği",
+          "start": 0.106,
+          "end": 0.108
+        },
+        {
+          "w": "biliyordu.",
+          "start": 0.108,
+          "end": 0.11
+        },
+        {
+          "w": "Ali,",
+          "start": 2.812,
+          "end": 2.813
+        },
+        {
+          "w": "çeşmeyi",
+          "start": 2.813,
+          "end": 2.815
+        },
+        {
+          "w": "kimin",
+          "start": 2.815,
+          "end": 2.816
+        },
+        {
+          "w": "doldurduğunu",
+          "start": 2.816,
+          "end": 2.818
+        },
+        {
+          "w": "çok",
+          "start": 2.818,
+          "end": 2.819
+        },
+        {
+          "w": "iyi",
+          "start": 2.819,
+          "end": 2.821
+        },
+        {
+          "w": "biliyordu.",
+          "start": 2.821,
+          "end": 2.822
+        },
+        {
+          "w": "Ve",
+          "start": 6.55,
+          "end": 6.555
+        },
+        {
+          "w": "susuyordu.",
+          "start": 6.555,
+          "end": 6.56
+        },
+        {
+          "w": "Neden",
+          "start": 8.46,
+          "end": 8.465
+        },
+        {
+          "w": "mi?",
+          "start": 8.465,
+          "end": 8.47
+        },
+        {
+          "w": "Birazdan",
+          "start": 10.092,
+          "end": 10.097
+        },
+        {
+          "w": "anlayacaksın.",
+          "start": 10.097,
+          "end": 10.102
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "sahne6",
+      "env": "night",
+      "name": "Gece — Kuyu",
+      "mp3": "audio/sahne6.mp3",
+      "vtt": "audio/sahne6.vtt",
+      "duration": 18.552,
+      "padded": 18.852,
+      "frames": 566,
+      "start": 76.267,
+      "startFrame": 2288,
+      "words": [
+        {
+          "w": "O",
+          "start": 0.1,
+          "end": 0.101
+        },
+        {
+          "w": "gece",
+          "start": 0.101,
+          "end": 0.103
+        },
+        {
+          "w": "kuyunun",
+          "start": 0.103,
+          "end": 0.104
+        },
+        {
+          "w": "dibinden",
+          "start": 0.104,
+          "end": 0.105
+        },
+        {
+          "w": "garip",
+          "start": 0.105,
+          "end": 0.106
+        },
+        {
+          "w": "bir",
+          "start": 0.106,
+          "end": 0.108
+        },
+        {
+          "w": "ses",
+          "start": 0.108,
+          "end": 0.109
+        },
+        {
+          "w": "geldi.",
+          "start": 0.109,
+          "end": 0.11
+        },
+        {
+          "w": "Demir",
+          "start": 3.518,
+          "end": 3.52
+        },
+        {
+          "w": "koştu,",
+          "start": 3.52,
+          "end": 3.522
+        },
+        {
+          "w": "Ali",
+          "start": 3.522,
+          "end": 3.524
+        },
+        {
+          "w": "de",
+          "start": 3.524,
+          "end": 3.526
+        },
+        {
+          "w": "peşinden.",
+          "start": 3.526,
+          "end": 3.528
+        },
+        {
+          "w": "Ve",
+          "start": 6.608,
+          "end": 6.613
+        },
+        {
+          "w": "sonra...",
+          "start": 6.613,
+          "end": 6.618
+        },
+        {
+          "w": "BOOM!",
+          "start": 8.31,
+          "end": 8.32
+        },
+        {
+          "w": "Kuyudan",
+          "start": 9.664,
+          "end": 9.666
+        },
+        {
+          "w": "öyle",
+          "start": 9.666,
+          "end": 9.667
+        },
+        {
+          "w": "bir",
+          "start": 9.667,
+          "end": 9.669
+        },
+        {
+          "w": "ışık",
+          "start": 9.669,
+          "end": 9.671
+        },
+        {
+          "w": "çıktı",
+          "start": 9.671,
+          "end": 9.672
+        },
+        {
+          "w": "ki!",
+          "start": 9.672,
+          "end": 9.674
+        },
+        {
+          "w": "Ne",
+          "start": 12.43,
+          "end": 12.433
+        },
+        {
+          "w": "gördüler",
+          "start": 12.433,
+          "end": 12.437
+        },
+        {
+          "w": "mi?",
+          "start": 12.437,
+          "end": 12.44
+        },
+        {
+          "w": "Bölüm",
+          "start": 14.421,
+          "end": 14.423
+        },
+        {
+          "w": "2'de",
+          "start": 14.423,
+          "end": 14.424
+        },
+        {
+          "w": "anlatacağım,",
+          "start": 14.424,
+          "end": 14.426
+        },
+        {
+          "w": "takip",
+          "start": 14.426,
+          "end": 14.428
+        },
+        {
+          "w": "etmeyi",
+          "start": 14.428,
+          "end": 14.429
+        },
+        {
+          "w": "unutma!",
+          "start": 14.429,
+          "end": 14.431
+        }
+      ]
+    }
+  ],
+  "totalFrames": 2854
+}

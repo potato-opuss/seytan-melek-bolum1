@@ -1,0 +1,139 @@
+name: Render
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Render modu'
+        type: choice
+        required: true
+        default: preview
+        options: [preview, scene, full]
+      scene:
+        description: 'Sahne numarası (sadece mode=scene için, 1-6)'
+        type: string
+        default: '1'
+      gl:
+        description: 'İlk denenecek GL ayarı'
+        type: choice
+        required: true
+        default: swangle
+        options: [swangle, swiftshader, angle]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: ffmpeg + Noto fontları
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-ui-core
+          ffmpeg -version | head -1
+          fc-list | grep -i "Noto Sans" | head -3 || true
+
+      - name: Bağımlılıklar
+        run: npm ci --no-audit --no-fund
+
+      - name: Modu belirle
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "scene=${{ inputs.scene }}" >> "$GITHUB_OUTPUT"
+            echo "gl=${{ inputs.gl }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=preview" >> "$GITHUB_OUTPUT"
+            echo "scene=1" >> "$GITHUB_OUTPUT"
+            echo "gl=swangle" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render (GL fallback: swangle → swiftshader → angle)
+        id: render
+        run: |
+          set -u
+          MODE="${{ steps.mode.outputs.mode }}"
+          SCENE="${{ steps.mode.outputs.scene }}"
+          FIRST="${{ steps.mode.outputs.gl }}"
+          mkdir -p out
+          case "$MODE" in
+            preview) OUT="out/preview.mp4"; ARGS=(src/index.ts Preview "$OUT") ;;
+            scene)   OUT="out/scene${SCENE}.mp4"; ARGS=(src/index.ts Scene "$OUT" --props="{\"sceneId\":${SCENE}}") ;;
+            full)    OUT="out/full.mp4"; ARGS=(src/index.ts Main "$OUT") ;;
+            *) echo "Bilinmeyen mod: $MODE"; exit 1 ;;
+          esac
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+
+          ORDER="$FIRST"
+          for g in swangle swiftshader angle; do
+            if [ "$g" != "$FIRST" ]; then ORDER="$ORDER $g"; fi
+          done
+
+          OK=0
+          for GL in $ORDER; do
+            echo "::group::GL=$GL"
+            rm -f "$OUT"
+            set +e
+            npx remotion render "${ARGS[@]}" --gl="$GL" --concurrency=2 --log=info
+            RC=$?
+            set -e
+            echo "::endgroup::"
+            if [ "$RC" -ne 0 ] || [ ! -s "$OUT" ]; then
+              echo "GL=$GL başarısız (rc=$RC) → sonraki GL"
+              continue
+            fi
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" || echo 0)
+            YAVG=$(ffmpeg -v error -ss 1 -i "$OUT" -frames:v 1 -vf "signalstats,metadata=print:file=-" -f null - 2>/dev/null \
+              | grep -o "lavfi.signalstats.YAVG=[0-9.]*" | head -1 | cut -d= -f2 || true)
+            echo "GL=$GL tamam | süre=${DUR}s | ortalama parlaklık=${YAVG:-?}"
+            if [ -n "${YAVG:-}" ] && awk "BEGIN{exit !($YAVG < 8)}"; then
+              echo "GL=$GL sahne siyah çıktı (YAVG=$YAVG) → sonraki GL deneniyor"
+              continue
+            fi
+            echo "gl=$GL" >> "$GITHUB_OUTPUT"
+            OK=1
+            break
+          done
+          if [ "$OK" -ne 1 ]; then
+            echo "HATA: hiçbir GL ayarıyla geçerli render alınamadı."
+            exit 1
+          fi
+
+      - name: Artifact yükle
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ steps.mode.outputs.mode }}-${{ github.run_number }}
+          path: ${{ steps.render.outputs.out }}
+          retention-days: 14
+
+      - name: GitHub Release'e yükle
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="render-${{ steps.mode.outputs.mode }}-${{ github.run_number }}"
+          TITLE="Render: ${{ steps.mode.outputs.mode }} #${{ github.run_number }} (GL: ${{ steps.render.outputs.gl }})"
+          gh release create "$TAG" "${{ steps.render.outputs.out }}" \
+            --title "$TITLE" \
+            --notes "Otomatik render — mod: ${{ steps.mode.outputs.mode }}, sahne: ${{ steps.mode.outputs.scene }}, GL: ${{ steps.render.outputs.gl }}, commit: ${{ github.sha }}" \
+            --prerelease \
+            --target "${{ github.sha }}"
