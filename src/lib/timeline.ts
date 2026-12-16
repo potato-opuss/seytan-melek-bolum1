@@ -563,7 +563,7 @@ const scene6: ShotDef[] = [
     camera: {
       from: [8.8, 2.05, 5.4],
       to: [7.9, 1.95, 4.7],
-      lookAt: {actor: 'ali', dy: 1.15},
+      lookAt: {actor: 'ali', dx: -0.7, dy: 1.15},
       fov: 40,
     },
     tracks: [
